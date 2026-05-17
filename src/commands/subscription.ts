@@ -19,7 +19,7 @@ export async function list(): Promise<void> {
 
   if (tiers.length === 0) {
     console.log("No subscription tiers configured.");
-    console.log('Run `acp sell sub create <name> <price> <duration>` to create one.');
+    console.log("Run `acp sell sub create <name> <price> <duration>` to create one.");
     return;
   }
 

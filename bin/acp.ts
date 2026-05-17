@@ -188,6 +188,9 @@ function buildHelp(): string {
     flag("--max-results <n>", "Maximum number of results"),
     cmd("social twitter logout", "Logout from Twitter/X"),
     "",
+    section("x402 Indexing"),
+    cmd("update-snapshot", "Manually compile static baseline bazaar snapshot"),
+    "",
     section("Flags"),
     flag("--json", "Output raw JSON (for agents/scripts)"),
     flag("--help, -h", "Show this help"),
@@ -919,6 +922,11 @@ async function main(): Promise<void> {
       }
       console.log(buildCommandHelp("social"));
       return;
+    }
+
+    case "update-snapshot": {
+      const snapshot = await import("../src/commands/snapshot.js");
+      return snapshot.run();
     }
 
     default:

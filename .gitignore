@@ -49,3 +49,4 @@ test-dev.md
 
 .env.example
 .env
+wallet_spending.json
